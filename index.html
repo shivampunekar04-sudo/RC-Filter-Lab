@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC Filter Lab</title>
+<style>
+* {box-sizing:border-box}
+body {background:#09151e;color:#eff7ff;font:16px system-ui;margin:6vh auto;padding:0 5%;max-width:980px}
+small {color:#65e8c3;letter-spacing:3px}
+h1 {font-size:clamp(32px,6vw,54px);margin:8px 0 24px}
+form,section {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+label,p,section {color:#acc1d2;font-size:14px}
+input,select {display:block;width:100%;background:#132835;color:white;border:1px solid #375364;border-radius:8px;padding:10px;font-size:17px;margin-top:7px}
+article {background:#10232f;border:1px solid #294450;border-radius:16px;padding:4%;margin:24px 0}
+b {display:block;color:#66eccb;font: bold 21px monospace;margin-top:6px}
+svg {width:100%;margin-top:18px;font:16px monospace;fill:#bfd1de}
+input[type=range] {accent-color:#ffbf68;padding:0}
+strong {color:#ffbf68}
+</style>
+<small>ANALOG CIRCUITS / 01</small>
+<h1>RC Filter Lab</h1>
+<form id="controls">
+<label>Filter type<select id="mode"><option>Low-pass</option><option>High-pass</option></select></label>
+<label>Resistance (kΩ)<input id="r" type="number" value="10" min=".001" max="10000" step="any" required></label>
+<label>Capacitance (nF)<input id="c" type="number" value="10" min=".001" max="1000000" step="any" required></label>
+</form>
+<p id="wiring"></p>
+<article id="panel">
+<section aria-live="polite">
+<div>Cutoff frequency<b id="fc"></b></div>
+<div>Gain<b id="gain"></b></div>
+<div>Phase shift<b id="phase"></b></div>
+<div>Output at 1 V RMS<b id="volts"></b></div>
+</section>
+<svg id="plot" viewBox="0 0 660 290" role="img" aria-label="Gain in dB against frequency as a multiple of cutoff"></svg>
+<label>Probe frequency · <strong id="freq"></strong>
+<input type="range" id="probe" min="-200" max="200" value="0"></label>
+<p>Drag to sweep from 0.01× to 100× cutoff. The dashed line marks the cutoff at −3.01 dB.</p>
+</article>
+<p>f<sub>c</sub> = 1 / (2πRC) · Ideal components, zero source resistance and no output loading.</p>
+<script>
+const el = id => document.getElementById(id);
+const hz = f => f.toPrecision(4) + ' Hz';
+
+function response(x, high) {
+  // x is frequency divided by cutoff.
+  const magnitude = (high ? x : 1) / Math.hypot(1, x);
+  return {
+    magnitude,
+    db: 20 * Math.log10(magnitude),
+    angle: (high ? 90 : 0) - Math.atan(x) * 180 / Math.PI
+  };
+}
+
+function update() {
+  const valid = el('controls').checkValidity();
+  el('panel').hidden = !valid;
+  if (!valid) {
+    el('wiring').textContent = 'Enter 0.001–10000 kΩ and 0.001–1000000 nF.';
+    return;
+  }
+  const high = el('mode').selectedIndex === 1;
+  el('wiring').textContent = high
+    ? 'Connect C in series and R to ground. Measure across R to attenuate low frequencies.'
+    : 'Connect R in series and C to ground. Measure across C to attenuate high frequencies.';
+  const cutoff = 1 / (2 * Math.PI * el('r').value * el('c').value * 1e-6);
+  const position = Number(el('probe').value);
+  const ratio = 10 ** (position / 100);
+  const result = response(ratio, high);
+  el('fc').textContent = hz(cutoff);
+  el('freq').textContent = hz(cutoff * ratio);
+  el('gain').textContent = result.db.toFixed(2) + ' dB';
+  el('phase').textContent = result.angle.toFixed(1) + '°';
+  el('volts').textContent = result.magnitude.toFixed(4) + ' V';
+
+  let grid = '<text x="15" y="18">dB</text>';
+  for (let i = 0; i <= 4; i++) {
+    const x = 60 + 140*i, y = 35 + 50*i;
+    grid += '<path stroke="#305060" d="M60 '+y+'h560 M'+x+' 35v200"/>';
+    grid += '<text x="45" y="'+(y+5)+'" text-anchor="end">'+(-10*i)+'</text>';
+    grid += '<text x="'+x+'" y="265" text-anchor="middle">'+(10**(i-2))+'×</text>';
+  }
+  const point = i => (340 + 1.4*i) + ',' + (35 - 5*response(10**(i/100), high).db);
+  const curve = Array.from({length:401}, (_,i) => point(i-200)).join(' ');
+  el('plot').innerHTML = grid +
+    '<path d="M340 25v220" stroke="#b5c7db" stroke-dasharray="5 5"/>' +
+    '<polyline points="'+curve+'" fill="none" stroke="#66eccb" stroke-width="4"/>' +
+    '<circle transform="translate('+point(position)+')" r="7" fill="#ffbf68"/>';
+}
+document.addEventListener('input', update);
+update();
+</script>
+</html>
