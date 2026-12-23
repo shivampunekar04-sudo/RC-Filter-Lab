@@ -41,3 +41,8 @@ node test_lab.js
 The Python tests cover E12 selection and tolerance limits. The Node.js test runs the embedded calculator with simulated inputs, checks the cutoff readings and verifies that the squared magnitudes of both filters sum to one throughout the sweep.
 
 These are ideal circuit calculations. Source resistance, load impedance and component parasitics can change measured results.
+
+
+## Fast PCB edges
+
+[Trace Bounce](trace-bounce/) explores propagation delay and reflections. Compare an unterminated line with two source resistors and count receiver threshold crossings.
