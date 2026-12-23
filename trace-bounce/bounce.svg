@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 495" width="980" height="495">
+<title>Receiver voltage with and without source termination</title>
+<rect width="980" height="495" rx="16" fill="#101e30"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#e8f2ff" font-size="16">
+<text x="37" y="43" font-size="26" font-weight="bold">Trace Bounce</text>
+<text x="940" y="42" text-anchor="end">50 Ω open line   /   1 ns flight   /   0.4 ns rise</text>
+<path d="M80 440h828" stroke="#314458"/><text x="34" y="445">-2 V</text>
+<path d="M80 395h828" stroke="#314458"/><text x="34" y="400">-1 V</text>
+<path d="M80 350h828" stroke="#314458"/><text x="34" y="355">0 V</text>
+<path d="M80 305h828" stroke="#314458"/><text x="34" y="310">1 V</text>
+<path d="M80 260h828" stroke="#314458"/><text x="34" y="265">2 V</text>
+<path d="M80 215h828" stroke="#314458"/><text x="34" y="220">3 V</text>
+<path d="M80 170h828" stroke="#314458"/><text x="34" y="175">4 V</text>
+<path d="M80 125h828" stroke="#314458"/><text x="34" y="130">5 V</text>
+<text x="80" y="472" text-anchor="middle">0 ns</text>
+<text x="172" y="472" text-anchor="middle">2 ns</text>
+<text x="264" y="472" text-anchor="middle">4 ns</text>
+<text x="356" y="472" text-anchor="middle">6 ns</text>
+<text x="448" y="472" text-anchor="middle">8 ns</text>
+<text x="540" y="472" text-anchor="middle">10 ns</text>
+<text x="632" y="472" text-anchor="middle">12 ns</text>
+<text x="724" y="472" text-anchor="middle">14 ns</text>
+<text x="816" y="472" text-anchor="middle">16 ns</text>
+<text x="908" y="472" text-anchor="middle">18 ns</text>
+<path d="M80 233h828" stroke="#fff" stroke-dasharray="4 6"/><text x="837" y="224">2.6 V</text>
+<text x="80" y="88" fill="#ffaa66">0 Ω series</text>
+<polyline points="80.00,350.00 126.00,350.00 144.40,121.54 218.00,121.54 236.40,244.56 310.00,244.56 328.40,178.32 402.00,178.32 420.40,213.98 494.00,213.98 512.40,423.24 586.00,423.24 604.40,310.56 678.00,310.56 696.40,371.24 770.00,371.24 788.40,338.57 862.00,338.57 880.40,356.16" stroke="#ffaa66" stroke-width="3" fill="none" />
+<text x="370" y="88" fill="#50edcf">33 Ω series</text>
+<polyline points="80.00,350.00 126.00,350.00 144.40,198.47 218.00,198.47 236.40,201.56 310.00,201.56 328.40,201.50 402.00,201.50 420.40,201.50 494.00,201.50 512.40,353.03 586.00,353.03 604.40,349.94 678.00,349.94 696.40,350.00 770.00,350.00 788.40,350.00 862.00,350.00 880.40,350.00" stroke="#50edcf" stroke-width="3" fill="none" />
+<text x="660" y="88" fill="#c3a1ff">35 Ω series</text>
+<polyline points="80.00,350.00 126.00,350.00 144.40,201.50 218.00,201.50 236.40,201.50 310.00,201.50 328.40,201.50 402.00,201.50 420.40,201.50 494.00,201.50 512.40,350.00 586.00,350.00 604.40,350.00 678.00,350.00 696.40,350.00 770.00,350.00 788.40,350.00 862.00,350.00 880.40,350.00" stroke="#c3a1ff" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+</g></svg>
