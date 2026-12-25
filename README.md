@@ -46,3 +46,8 @@ These are ideal circuit calculations. Source resistance, load impedance and comp
 ## Fast PCB edges
 
 [Trace Bounce](trace-bounce/) explores propagation delay and reflections. Compare an unterminated line with two source resistors and count receiver threshold crossings.
+
+
+## PCB supply impedance
+
+[Rail Peak](rail-peak/) shows how two decoupling capacitors create an antiresonance and compares damping choices across eight component corners. Run `cd rail-peak && python3 demo.py > sweep.csv`.
